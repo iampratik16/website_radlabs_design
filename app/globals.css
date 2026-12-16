@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────
+   RadLabs Design — "Spectrograph"
+   Deep violet-ink ground, bone type, four wavelengths — one per
+   discipline. The generated imagery is high-key, so each clip
+   reads as a lit panel against the ink rather than another dark
+   rectangle: the pictures are the light source.
+   ─────────────────────────────────────────────────────────── */
+
+@theme {
+  --color-ink: #0e0a18;
+  --color-ink-2: #17102a;
+  --color-ink-3: #231a3d;
+
+  /* The light band (Featured Work). Pale lavender-grey, not white. */
+  --color-chalk: #efeef6;
+  --color-chalk-2: #e4e3ee;
+  --color-chalk-ink: #15121f;
+  --color-chalk-dim: #5a5668;
+
+  --color-bone: #ede9f2;
+  --color-bone-dim: #9c93b0;
+  --color-bone-faint: #6e6885;
+
+  /* Tuned to sit on ink: bright enough to read as text, not neon. */
+  --color-violet: #8b6bff;
+  --color-teal: #3be8e0;
+  --color-coral: #ff6b52;
+  --color-bronze: #e0a93f;
+
+  --font-display: var(--font-bricolage), "Arial Black", sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-yellowtail), "Brush Script MT", cursive;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    min-width: 0;
+  }
+
+  html {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    scroll-behavior: auto; /* Lenis drives scrolling */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 112%;
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  /* The signature mark. A script face carries its own slant and spacing,
+     so it takes none of the display face's tracking or stretch. */
+  .logotype {
+    font-family: var(--font-script);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0;
+    font-stretch: normal;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: var(--color-violet);
+    color: #0e0a18;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    body[data-cursor="on"],
+    body[data-cursor="on"] a,
+    body[data-cursor="on"] button {
+      cursor: none;
+    }
+  }
+}
+
+@layer components {
+  /* Inverted band: light content island inside the dark page. */
+  .chalk {
+    background: var(--color-chalk);
+    color: var(--color-chalk-ink);
+  }
+  .chalk .hairline {
+    border-color: color-mix(in srgb, var(--color-chalk-ink) 16%, transparent);
+  }
+
+  /* Structural device: a rule that carries chroma. */
+  .spectrum-rule {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      var(--color-violet),
+      var(--color-teal) 34%,
+      var(--color-bronze) 67%,
+      var(--color-coral)
+    );
+    transform-origin: left center;
+  }
+
+  .hairline {
+    border-color: color-mix(in srgb, var(--color-bone) 14%, transparent);
+  }
+
+  .shell {
+    width: 100%;
+    max-width: 96rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+  }
+
+  .measure {
+    max-width: 44ch;
+  }
+  .measure-wide {
+    max-width: 62ch;
+  }
+
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .grain::after {
+    display: none;
+  }
+}
