@@ -34,9 +34,10 @@ export default function ContactForm() {
         return;
       }
 
-      // 501 = no delivery target configured. The enquiry still reaches the
+      // No working endpoint: 501 = no delivery target configured, 404/405 =
+      // served by a static host. The enquiry still reaches the
       // studio: hand it to the visitor's mail client rather than losing it.
-      if (res.status === 501) {
+      if (res.status === 501 || res.status === 405 || res.status === 404) {
         const body = encodeURIComponent(
           `Name: ${data.name}\nCompany: ${data.company || "—"}\nNeeds: ${data.need || "—"}\n\n${data.brief}`
         );
