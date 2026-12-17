@@ -9,6 +9,9 @@ const repo = "/website_radlabs_design";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   experimental: { optimizePackageImports: ["framer-motion"] },
+  // Next rewrites its own /_next/ URLs for basePath but NOT raw src strings,
+  // so components need the prefix at runtime too.
+  env: { NEXT_PUBLIC_BASE_PATH: pages ? repo : "" },
   ...(pages
     ? {
         output: "export" as const,

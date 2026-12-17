@@ -5,6 +5,16 @@ import { useReducedMotion } from "framer-motion";
 import { SPECTRUM, type Wavelength } from "@/lib/content";
 
 /**
+ * `basePath` only rewrites Next's own asset URLs and next/link hrefs — a raw
+ * src="/media/x.mp4" stays root-absolute and 404s when the site is served from
+ * a subpath (GitHub Pages). Every asset on the site enters through this
+ * component, so prefixing here covers all of them.
+ */
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const asset = (path?: string) =>
+  path && path.startsWith("/") ? `${BASE}${path}` : path;
+
+/**
  * A video bed that degrades in three steps: clip → poster → a tinted field in
  * the subject's wavelength. Nothing in the layout depends on the file
  * existing, so the site is never broken by a missing asset.
@@ -64,8 +74,8 @@ export default function Media({
         <video
           ref={ref}
           className="absolute inset-0 h-full w-full object-cover"
-          src={src}
-          poster={poster}
+          src={asset(src)}
+          poster={asset(poster)}
           muted
           loop
           playsInline
