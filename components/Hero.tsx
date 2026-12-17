@@ -30,9 +30,11 @@ export default function Hero() {
   return (
     <section ref={ref} className="relative overflow-hidden pt-[clamp(6.5rem,16vh,10rem)]">
       <div className="shell">
-        <div className="grid items-center gap-x-10 gap-y-8 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        {/* Stacked and centred: the headline reads first, the ball sits
+            directly under it as the thing those words describe. */}
+        <div className="flex flex-col items-center gap-[clamp(1.5rem,5vh,3.5rem)]">
           <motion.div style={still ? undefined : { y: typeY }}>
-            <h1 className="display text-[clamp(2.5rem,8.4vw,7.6rem)]">
+            <h1 className="display text-center text-[clamp(2.5rem,8.4vw,7.6rem)]">
               {hero.lines.map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-[0.055em]">
                   <motion.span
@@ -51,13 +53,13 @@ export default function Hero() {
           {/* The ball, framed. It is the hero's only light source, so it
               earns the contrast the headline sits against. */}
           <motion.div
-            className="overflow-hidden rounded-sm"
+            className="w-full max-w-[clamp(17rem,50vh,32rem)] overflow-hidden rounded-sm"
             initial={still ? false : { opacity: 0, y: 32 }}
             animate={ready ? { opacity: 1, y: 0 } : undefined}
             transition={{ duration: 1.1, delay: 0.45, ease: EASE }}
           >
             <motion.div
-              className="aspect-[4/3] w-full md:aspect-[3/4]"
+              className="aspect-square w-full"
               style={still ? undefined : { y: panelY }}
             >
               {/* nebula is #9478FF out of the box; pinned to the brand violet
